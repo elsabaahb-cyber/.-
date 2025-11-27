@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arch Stone</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body,html{height:100%;font-family:'Montserrat',sans-serif;overflow-x:hidden;background:#fff;color:#000;}
+
+/* HEADER */
+.header{
+  position:fixed;top:0;left:0;width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 30px; background:rgba(0,0,0,0.5); z-index:1000; transition:0.3s;
+}
+.header.scrolled{background:rgba(0,0,0,0.9);}
+.header .logo img{width:60px;height:60px;object-fit:contain;border-radius:10px;}
+.header .links{display:flex;gap:20px;align-items:center;}
+.header .links a{color:white;text-decoration:none;font-size:16px;padding:8px 12px;transition:0.3s;}
+.header .links a:hover{background:rgba(255,215,0,0.5);border-radius:5px;}
+
+/* BANNER */
+.banner{position:relative;width:100%;height:100vh;overflow:hidden;background:#000;}
+.banner img{position:absolute;width:100%;height:100%;object-fit:cover;top:0;left:0;opacity:0;transform:scale(1);transition:opacity 1s ease-in-out, transform 5s ease-in-out;}
+.banner img.active{opacity:1;transform:scale(1.1);z-index:1;}
+.banner-content{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:white;text-align:center;z-index:10;width:90%;}
+.banner-content h1{font-size:90px;margin-bottom:20px;font-weight:700;text-shadow:2px 2px 5px rgba(0,0,0,0.5);}
+.banner-content p{font-size:45px;margin-bottom:20px;height:50px;color:white;text-shadow:2px 2px 5px rgba(0,0,0,0.5);}
+
+/* الأعمال المميزة */
+.section-title{text-align:center;font-size:40px;color:#d4af37;margin:70px 0 40px;font-family:'Cairo',sans-serif;}
+.works{display:flex;justify-content:center;gap:25px;padding:20px 40px;flex-wrap:wrap;font-family:'Cairo',sans-serif;}
+.work-box{width:30%;min-width:260px;background:#1a1a1a;border:2px solid #333;border-radius:10px;overflow:hidden;transition:0.3s;cursor:pointer;}
+.work-box img{width:100%;height:220px;object-fit:cover;}
+.work-box h3{margin:0;padding:15px;color:#d4af37;font-size:22px;}
+.work-box:hover{transform:translateY(-5px);border-color:#d4af37;box-shadow:0 10px 25px rgba(0,0,0,0.6);}
+
+/* الخدمات */
+.services-container{display:grid;grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));gap:25px;padding:0 40px 60px;font-family:'Cairo',sans-serif;}
+.service-box{background:#111;padding:25px;border-radius:12px;border:2px solid #333;text-align:center;color:#d4af37;transition:0.3s;}
+.service-box img{width:100%;border-radius:10px;margin-bottom:15px;}
+.service-box h3{margin:0;font-size:22px;}
+.service-box:hover{transform:translateY(-8px);border-color:#d4af37;box-shadow:0 10px 25px rgba(0,0,0,0.6);}
+
+/* لماذا تختارنا */
+.why-us{padding:80px 20px;background:#111;color:white;}
+.why-us h2{font-size:65px;font-weight:700;color:#d4af37;text-align:center;margin-bottom:70px;letter-spacing:1px;}
+.why-us .why-box{background:#1a1a1a;padding:30px;border-radius:15px;border:1px solid #333;transition:0.3s;}
+.why-us .why-box h3{color:#d4af37;font-size:30px;margin-bottom:15px;}
+.why-us .why-box p{line-height:1.8;font-size:20px;}
+.why-us .grid{display:grid;grid-template-columns: repeat(3,1fr);gap:40px;max-width:1200px;margin:auto;}
+
+/* Footer */
+footer{background:#000;color:white;padding:50px 30px;font-family:'Cairo',sans-serif;}
+footer a{color:#25D366;text-decoration:none;font-size:24px;margin-left:10px;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header" id="header">
+  <div class="logo"><img src="images/1cg.jpg" alt="Logo"></div>
+  <div class="links">
+    <a href="index.html">الرئيسية</a>
+    <a href="projects.html">المشاريع</a>
+    <a href="about.html">من نحن</a>
+    <a href="services.html">الخدمات</a>
+    <a href="contact.html">تواصل معنا</a>
+  </div>
+</div>
+
+<!-- BANNER -->
+<div class="banner">
+  <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" class="active" alt="صورة 1">
+  <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae" alt="صورة 2">
+  <img src="https://images.unsplash.com/photo-1494526585095-c41746248156" alt="صورة 3">
+
+  <div class="banner-content">
+    <h1 id="banner-title">Arch Stone</h1>
+    <p id="banner-text">GRC - GRB - GRG - GRMB - GRS</p>
+  </div>
+</div>
+
+<!-- الأعمال المميزة -->
+<h2 class="section-title">الأعمال المميزة</h2>
+<div class="works" id="works">
+    <div class="work-box" onclick="location.href='tg.html'">
+        <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" alt="تفاصيل واجهات">
+        <h3>تفاصيل واجهات</h3>
+    </div>
+    <div class="work-box" onclick="location.href='kz.html'">
+        <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae" alt="كرانيش وزخارف">
+        <h3>كرانيش وزخارف</h3>
+    </div>
+    <div class="work-box" onclick="location.href='grc-grb.html'">
+        <img src="https://images.unsplash.com/photo-1494526585095-c41746248156" alt="أعمدة GRC">
+        <h3>أعمدة GRC</h3>
+    </div>
+</div>
+
+<!-- الخدمات -->
+<h2 class="section-title">خدماتنا</h2>
+<div class="services-container">
+    <div class="service-box"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" alt=""><h3>التصنيع والتوريد</h3></div>
+    <div class="service-box"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" alt=""><h3>التصميم المعماري والفني</h3></div>
+    <div class="service-box"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" alt=""><h3>التركيب والتنفيذ</h3></div>
+    <div class="service-box"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" alt=""><h3>الدهانات والتشطيبات النهائية</h3></div>
+    <div class="service-box"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" alt=""><h3>الدعم الفني وإدارة المشروع</h3></div>
+    <div class="service-box"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" alt=""><h3>خدمات GRC / GRB / GRS</h3></div>
+</div>
+
+<!-- لماذا تختارنا -->
+<section class="why-us">
+  <h2>لماذا تختارنا</h2>
+  <div class="grid">
+    <div class="why-box">
+      <h3>خبرة كبيرة</h3>
+      <p>لدينا خبرة طويلة في تنفيذ أعمال GRC و GRB بجودة عالية.</p>
+    </div>
+    <div class="why-box">
+      <h3>خامات ممتازة</h3>
+      <p>نستخدم أفضل المواد لضمان الثبات والمتانة.</p>
+    </div>
+    <div class="why-box">
+      <h3>تصميمات احترافية</h3>
+      <p>نقدم تصميمات حديثة تناسب جميع الأذواق.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div style="max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;">
+        <div style="flex:1;min-width:250px;">
+            <h3 style="color:#d4af37;font-size:24px;margin-bottom:15px;">عن Arch Stone</h3>
+            <p style="line-height:1.8;font-size:16px;color:#ccc;">
+                متخصصون في تصنيع وتركيب جميع أعمال GRC وGRB وGRG.
+                نقدم جودة عالية وخدمة مميزة للعملاء.
+            </p>
+        </div>
+        <div style="flex:1;min-width:250px;text-align:center;">
+            <h3 style="color:#d4af37;font-size:24px;margin-bottom:15px;">تابعنا</h3>
+            <div style="display:flex;justify-content:center;gap:20px;font-size:24px;">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="https://wa.me/0123456789" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+    <div style="text-align:center;margin-top:40px;font-size:18px;color:#d4af37;display:flex;justify-content:center;align-items:center;gap:10px;">
+        <span>Design by Beshoy</span>
+        <a href="https://wa.me/0123456789" target="_blank" style="color:#25D366;font-size:24px;text-decoration:none;">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+</footer>
+
+<script>
+// ===== BANNER ROTATION =====
+const bannerSlides = document.querySelectorAll('.banner img');
+const bannerText = document.getElementById('banner-text');
+const bannerData = [
+  { text:"GRC - GRB - GRG - GRMB - GRS" },
+  { text:"تصميمات معمارية مميزة" },
+  { text:"زخارف عالية الجودة" }
+];
+let bIndex=0;
+function rotateBanner(){
+  bannerSlides.forEach((img)=>img.classList.remove('active'));
+  bannerSlides[bIndex].classList.add('active');
+  bannerText.textContent=bannerData[bIndex].text;
+  bIndex=(bIndex+1)%bannerSlides.length;
+}
+rotateBanner();
+setInterval(rotateBanner,5000);
+
+// ===== SCROLL HEADER =====
+window.addEventListener('scroll',()=>{
+  const header = document.getElementById('header');
+  if(window.scrollY>50) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+</script>
+
+</body>
+</html>

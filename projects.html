@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arch Stone - المعرض</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body,html{font-family:'Montserrat',sans-serif;background:#111;color:#fff;overflow-x:hidden;}
+
+/* HEADER */
+.header{
+  position:fixed;top:0;left:0;width:100%;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 30px;background:rgba(0,0,0,0.5); z-index:1000; transition:0.3s;
+}
+.header.scrolled{background:rgba(0,0,0,0.9);}
+.header .logo img{width:60px;height:60px;object-fit:contain;border-radius:10px;}
+.header .links{display:flex;gap:20px;align-items:center;}
+.header .links a{color:white;text-decoration:none;font-size:16px;padding:8px 12px;transition:0.3s;}
+.header .links a:hover{background:rgba(255,215,0,0.5);border-radius:5px;}
+
+/* بانر */
+.page-banner{
+  height:200px; width:100%; background:#1a1a1a;
+  display:flex; justify-content:center; align-items:center;
+}
+.page-banner h1{color:#d4af37; font-size:50px; text-align:center; text-shadow:2px 2px 5px rgba(0,0,0,0.5);}
+
+/* أيقونات التصنيفات */
+.categories{
+  display:flex; justify-content:center; gap:30px; margin:50px 0; flex-wrap:wrap;
+}
+.categories .category{
+  display:flex; flex-direction:column; align-items:center; cursor:pointer;
+  background:#1a1a1a; padding:20px; border-radius:15px; border:2px solid #333; transition:0.3s;
+  width:130px;
+}
+.categories .category i{font-size:40px; color:#d4af37; margin-bottom:10px;}
+.categories .category span{color:#d4af37; font-size:16px; text-align:center;}
+.categories .category:hover{background:#d4af37; color:#111;}
+.categories .category:hover i{color:#111;}
+.categories .category:hover span{color:#111;}
+
+/* البحث */
+#searchInput{
+  width:80%; max-width:600px;
+  display:block;
+  margin:30px auto 20px;
+  padding:12px 15px;
+  font-size:18px;
+  border-radius:8px;
+  border:none;
+}
+
+/* قسم الصور حسب التصنيف */
+.photos-section{
+  padding:30px 40px 60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+}
+
+/* كل صورة مع النص */
+.photo-box{
+  position:relative; overflow:hidden; border-radius:10px; cursor:pointer;
+}
+.photo-box img{
+  width:100%; height:180px; object-fit:cover;
+  transition:transform 0.4s;
+}
+.photo-box:hover img{transform:scale(1.05);}
+.photo-box .caption{
+  position:absolute; bottom:0; left:0; width:100%;
+  background:rgba(0,0,0,0.6); color:#d4af37;
+  padding:10px; font-size:16px; text-align:center;
+  font-weight:600;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header" id="header">
+  <div class="logo"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be" alt="Logo"></div>
+  <div class="links">
+    <a href="index.html">الرئيسية</a>
+    <a href="projects.html">المشاريع</a>
+    <a href="about.html">من نحن</a>
+    <a href="services.html">الخدمات</a>
+    <a href="contact.html">تواصل معنا</a>
+  </div>
+</div>
+
+<!-- بانر -->
+<div class="page-banner">
+  <h1>المعرض حسب التصنيف</h1>
+</div>
+
+<!-- أيقونات التصنيفات -->
+<div class="categories">
+  <div class="category" onclick="showPhotos('interior')">
+    <i class="fas fa-couch"></i>
+    <span>ديكور داخلي</span>
+  </div>
+  <div class="category" onclick="showPhotos('exterior')">
+    <i class="fas fa-building"></i>
+    <span>ديكور خارجي</span>
+  </div>
+  <div class="category" onclick="showPhotos('grc')">
+    <i class="fas fa-shapes"></i>
+    <span>GRC</span>
+  </div>
+  <div class="category" onclick="showPhotos('grb')">
+    <i class="fas fa-cube"></i>
+    <span>GRB</span>
+  </div>
+  <div class="category" onclick="showPhotos('gypsum')">
+    <i class="fas fa-layer-group"></i>
+    <span>الجبس</span>
+  </div>
+</div>
+
+<!-- البحث -->
+<input type="text" id="searchInput" placeholder="ابحث هنا...">
+
+<!-- قسم الصور حسب التصنيف -->
+<div class="photos-section" id="photos"></div>
+
+<script>
+// HEADER عند التمرير
+window.addEventListener('scroll',()=>{
+  const header = document.getElementById('header');
+  if(window.scrollY>50) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+});
+
+// بيانات الصور والنصوص لكل تصنيف
+const photosData = {
+  interior:[
+    {src:'https://images.unsplash.com/photo-1570129477492-45c003edd2be', caption:'صالون داخلي مودرن'},
+    {src:'https://images.unsplash.com/photo-1507089947368-19c1da9775ae', caption:'غرفة نوم فاخرة'},
+    {src:'https://images.unsplash.com/photo-1494526585095-c41746248156', caption:'تصميم مطبخ حديث'}
+  ],
+  exterior:[
+    {src:'https://images.unsplash.com/photo-1531746790731-6c087fecd65a', caption:'واجهة مبنى خارجي'},
+    {src:'https://images.unsplash.com/photo-1518837695005-2083093ee35b', caption:'حديقة خارجية'},
+    {src:'https://images.unsplash.com/photo-1531746790731-6c087fecd65b', caption:'تصميم خارجي عصري'}
+  ],
+  grc:[
+    {src:'https://images.unsplash.com/photo-1516455590571-18256e5bb9ff', caption:'عمود GRC فاخر'},
+    {src:'https://images.unsplash.com/photo-1516455590571-18256e5bb9fg', caption:'واجهة GRC مزخرفة'}
+  ],
+  grb:[
+    {src:'https://images.unsplash.com/photo-1504203704366-c1c6d9f6f7b4', caption:'واجهة GRB حديثة'},
+    {src:'https://images.unsplash.com/photo-1504203704366-c1c6d9f6f7b5', caption:'أعمدة GRB'}
+  ],
+  gypsum:[
+    {src:'https://images.unsplash.com/photo-1519744792095-2f2205e87b6f', caption:'سقف جبس مزخرف'},
+    {src:'https://images.unsplash.com/photo-1519744792095-2f2205e87b6g', caption:'ديكور جبس داخلي'}
+  ]
+};
+
+// عرض الصور حسب التصنيف
+function showPhotos(cat){
+  const container = document.getElementById('photos');
+  container.innerHTML='';
+  photosData[cat].forEach(item=>{
+    const box = document.createElement('div');
+    box.classList.add('photo-box');
+    box.innerHTML = <img src="${item.src}" alt=""><div class="caption">${item.caption}</div>;
+    container.appendChild(box);
+  });
+}
+
+// عرض "ديكور داخلي" افتراضياً عند التحميل
+showPhotos('interior');
+
+// البحث
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', ()=>{
+  const term = searchInput.value.toLowerCase();
+  const container = document.getElementById('photos');
+  const allPhotos = container.querySelectorAll('.photo-box');
+  
+  allPhotos.forEach(box=>{
+    const caption = box.querySelector('.caption').textContent.toLowerCase();
+    if(caption.includes(term)){
+      box.style.display = 'block';
+    } else {
+      box.style.display = 'none';
+    }
+  });
+});
+</script>
+</body>
+</html>
